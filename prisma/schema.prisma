@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model College {
+  id          String   @id @default(cuid())
+  name        String
+  location    String
+  city        String
+  state       String
+  fees        Float
+  rating      Float
+  established Int?
+  type        String?
+  imageUrl    String?
+  
+  courses     Course[]
+  placements  Placement?
+  savedBy     SavedCollege[]
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  collegeId   String
+  college     College  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  name        String
+  duration    String
+  fees        Float?
+  seats       Int?
+}
+
+model Placement {
+  id              String   @id @default(cuid())
+  collegeId       String   @unique
+  college         College  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  averagePackage  Float
+  highestPackage  Float
+  placementRate   Float
+  topRecruiters   String
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String   // hashed
+  name      String?
+  createdAt DateTime @default(now())
+  
+  savedColleges SavedCollege[]
+}
+
+model SavedCollege {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  collegeId String
+  college   College  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  savedAt   DateTime @default(now())
+  
+  @@unique([userId, collegeId])
+}

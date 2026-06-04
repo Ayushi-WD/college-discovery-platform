@@ -1,0 +1,8 @@
+{
+  "name": "College Discovery",
+  "short_name": "CollegeFind",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#8b5cf6"
+}
