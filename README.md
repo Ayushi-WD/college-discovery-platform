@@ -1,6 +1,11 @@
 # 🎓 College Discovery Platform
 
+[![Live Demo](https://img.shields.io/badge/Live-Demo-purple?style=for-the-badge&logo=vercel)](https://college-discovery-platform-3zyl.vercel.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/Ayushi-WD/college-discovery-platform)
+
 A production-grade college discovery and decision-making platform built with Next.js, TypeScript, and Prisma. Students can search, compare, save colleges, and get AI-powered personalized recommendations.
+
+**Live Website:** [https://college-discovery-platform-3zyl.vercel.app/](https://college-discovery-platform-3zyl.vercel.app/)
 
 ## ✨ Features
 
@@ -21,11 +26,11 @@ A production-grade college discovery and decision-making platform built with Nex
 | Framework | Next.js 16 (App Router) |
 | Language | TypeScript |
 | Styling | TailwindCSS |
-| Database | SQLite / PostgreSQL |
+| Database | PostgreSQL (Neon) |
 | ORM | Prisma |
 | Authentication | NextAuth.js (Email + Google) |
 | Icons | Lucide React |
-| Deployment | Vercel Ready |
+| Deployment | Vercel |
 
 ## 🚀 Quick Start
 
@@ -62,7 +67,7 @@ Create a .env file with the following:
 
 env
 # Database
-DATABASE_URL="file:./dev.db"  # SQLite for development
+DATABASE_URL="postgresql://..."
 
 # Authentication
 NEXTAUTH_SECRET="your-secret-key"
@@ -105,15 +110,17 @@ bash
 npm run build
 npm start
 🌐 Deployment
-Deploy on Vercel:
+This project is deployed on Vercel.
 
-bash
-npm i -g vercel
-vercel
-Or connect your GitHub repository to Vercel for automatic deployments.
+https://img.shields.io/badge/Deployed%2520on-Vercel-black?style=for-the-badge&logo=vercel
 
+📸 Screenshots
+Homepage	College Details	Compare Colleges
+AI Recommender	Saved Colleges	Login Page
 📝 License
 MIT
 
 👩‍💻 Author
 Ayushi Aswal
+
+GitHub: @Ayushi-WD
