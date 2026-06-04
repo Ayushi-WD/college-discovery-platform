@@ -3,8 +3,8 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 model College {
@@ -47,7 +47,7 @@ model Placement {
 model User {
   id        String   @id @default(cuid())
   email     String   @unique
-  password  String   // hashed
+  password  String?
   name      String?
   createdAt DateTime @default(now())
   
